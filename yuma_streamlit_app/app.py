@@ -13,10 +13,10 @@ from plotly.subplots import make_subplots
 import streamlit as st
 
 DATA = Path(__file__).parent / "data"
-WATER = "#1B6A8C"   # canal flow
-CROP = "#5E8C31"    # crop acres and vegetables
-MUTED = "#9AA5AB"
-INK = "#1F2A33"
+WATER = "#4FB3D9"   # canal flow
+CROP = "#8DC152"    # crop acres and vegetables
+MUTED = "#7F8F99"
+INK = "#E6EDEF"
 
 st.set_page_config(page_title="Yuma agriculture and canal water", layout="wide")
 
@@ -193,6 +193,7 @@ elif page == "Water and irrigation":
         fig.update_yaxes(title_text="Canal flow (cfs)", secondary_y=True, rangemode="tozero",
                          showgrid=False)
         fig.update_xaxes(dtick=1, title_text="Year")
+        fig.update_yaxes(gridcolor="#2A3D46", secondary_y=False)
         fig.update_layout(height=470, margin=dict(t=30, l=0, r=0, b=0),
                           legend=dict(orientation="h", y=1.1), bargap=0.35)
         st.plotly_chart(fig, width="stretch")
@@ -238,7 +239,7 @@ water district members and residents curious about regional water stability.
 - USDA NASS Quick Stats, Yuma County, AZ: Census of Agriculture (2017, 2022) and the
   annual Survey (2015-2025) for durum wheat, upland cotton and alfalfa hay.
 - USGS site 09525500, Yuma Main Canal below Colorado River Siphon: 88 discharge
-  measurements (cfs), December 2015 to December 2025.
+  measurements (cfs), February 2015 to December 2025.
 
 **Preparation**
 - Converted USDA values from text to numbers and kept withheld `(D)` values as blanks.
